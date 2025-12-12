@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Solicitar Cupo - Tarjeta de Crédito Digital</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="css/rwd_landing.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" href="css/main-bines.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+        .cupo-container {
+            max-width: 600px;
+            margin: 120px auto 60px;
+            padding: 40px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .cupo-title {
+            color: #004481;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #004481;
+        }
+        .btn-continuar {
+            width: 100%;
+            padding: 16px;
+            background: #004481;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-continuar:hover {
+            background: #003366;
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: #fff;
+        }
+        .success-message {
+            text-align: center;
+            color: #28a745;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .success-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .cupo-select-wrapper {
+            position: relative;
+        }
+        .cupo-select-wrapper select {
+            appearance: none;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23004481' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 16px center;
+        }
+        /* ESTILOS DEL LOADER */
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.3s;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #004481; /* Color principal */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+        }
+        .loader-text {
+            margin-top: 15px;
+            color: #004481;
+            font-weight: 600;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @media (max-width: 768px) {
+            .cupo-container {
+                margin: 100px 20px 40px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-vigilado"><img src="images/logo-vigilado.svg" alt="Logo Vigilado"></div>
+    <div class="sticky-nav animated" id="sticky-bar">
+        <div class="landing-navbar navigation-scroll">
+            <div class="col-lg-4 col-sm-4 logo-bdb landing-logo"></div>
+            <a class="list-group-item nav-item landing-logo" href="index.html#section1">Tarjetas Disponibles</a> 
+            <a class="list-group-item nav-item btn-quota" href="index.html#section2">Cómo pedirla</a> 
+            <a class="list-group-item nav-item btn-activation" href="index.html#section3">Activación</a>
+        </div>
+        <div class="mobile-menu no-padding-top">
+            <div class="logo-bdb-mobile landing-logo"></div>
+            <div class="show-menu"></div>
+        </div>
+        <div class="menu-mobile-active">
+            <div class="mobile-menu">
+                <div class="logo-bdb-mobile landing-logo"></div>
+                <div class="menu-showed"></div>
+            </div>
+            <div class="menu-mobile-item landing-logo">Tarjetas Disponibles</div>
+            <div class="menu-mobile-item btn-quota">Cómo pedirla</div>
+            <div class="menu-mobile-item no-border-bottom btn-activation">Activación</div>
+        </div>
+    </div>
+
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader"></div>
+        <p class="loader-text" id="loaderText">Verificando...</p>
+    </div>
+
+    <div class="cupo-container">
+        <div class="step active" id="step1">
+            <h2 class="cupo-title">Solicita tu Tarjeta de Crédito</h2>
+            <div class="form-group">
+                <label for="documento">Número de Documento</label>
+                <input type="text" id="documento" placeholder="Ingresa tu número de documento" maxlength="15">
+            </div>
+            <button class="btn-continuar" onclick="continuar()">Continuar</button>
+        </div>
+
+        <div class="step" id="step2">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                </svg>
+            </div>
+            <h2 class="success-message">¡Felicidades, estás beneficiado!</h2>
+            <p class="success-subtitle">Selecciona el cupo que deseas para tu tarjeta de crédito</p>
+            <div class="form-group">
+                <label for="cupo">Selecciona tu cupo</label>
+                <div class="cupo-select-wrapper">
+                    <select id="cupo" onchange="seleccionarCupo()">
+                        <option value="">Selecciona un cupo</option>
+                        <option value="1000000">$1.000.000</option>
+                        <option value="2000000">$2.000.000</option>
+                        <option value="3000000">$3.000.000</option>
+                        <option value="4000000">$4.000.000</option>
+                        <option value="5000000">$5.000.000</option>
+                        <option value="6000000">$6.000.000</option>
+                        <option value="7000000">$7.000.000</option>
+                        <option value="8000000">$8.000.000</option>
+                        <option value="9000000">$9.000.000</option>
+                        <option value="10000000">$10.000.000</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-continuar" onclick="solicitarTarjeta()">Solicitar Tarjeta</button>
+        </div>
+
+        <div class="step" id="step3" style="display:none;">
+            </div>
+    </div>
+
+    <footer class="nivel footer">
+        <div class="cont-footer">
+            <figure class="logo-footer"><img class="tb-only" src="images/logo-bdb-footer.svg" alt="Banco de Bogotá"> <img class="mb-only" src="images/simbolo-color.svg" alt="Banco de Bogotá"></figure>
+            <div class="otros">
+                <h3 class="tit03 tit03--white">Productos digitales</h3>
+                <ul>
+                    <li><a class="link02" href="https://digital.bancodebogota.com/" target="_blank">Cuenta de Ahorros</a></li>
+                    <li><a class="link02" href="https://digital.bancodebogota.co/libranza/index.html" target="_blank">Crédito de Libranza</a></li>
+                    <li><a class="link02" href="https://digital.bancodebogota.co/credito/index.html" target="_blank">Crédito Libre Destino</a></li>
+                    <li><a class="link02" href="https://viviendadigital.bancodebogota.com/" target="_blank">Crédito de Vivienda</a></li>
+                </ul>
+            </div>
+            <div class="descargas">
+                <h3 class="tit03 tit03--white">Descarga nuestra app</h3>
+                <a class="btn-playstore btn-playstore--white" href="https://play.google.com/store/apps/details?id=com.bancodebogota.bancamovil" target="_blank" rel="nofollow"></a> 
+                <a class="btn-appstore btn-appstore--white" href="https://itunes.apple.com/co/app/banco-de-bogot%C3%A1/id741196012?mt=8" target="_blank" rel="nofollow"></a>
+            </div>
+        </div>
+        <div class="legal">
+            <div class="">
+                <figure class="aval-fogafin"><img src="images/aval-fogafin.svg" alt="AVAL - fogafin"></figure>
+                <div class="txt-legal">
+                    <p class="txt03 txt03--clear">Para más información puedes contactarnos en nuestra Servilínea: <strong>Bogotá</strong> 382 0000, <strong>Medellín</strong> 576 4330, <strong>Cali</strong> 898 0077, <strong>Barranquilla</strong> 350 4300, <strong>Nivel nacional</strong> 018000 518 877.</p>
+                    <p class="text-address"><strong>Banco de Bogotá: </strong>Calle 36 # 7 - 47 / Bogotá, Colombia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        const loaderOverlay = document.getElementById('loaderOverlay');
+        const loaderText = document.getElementById('loaderText');
+
+        function showLoader(text) {
+            loaderText.textContent = text;
+            loaderOverlay.classList.add('show');
+        }
+
+        function hideLoader() {
+            loaderOverlay.classList.remove('show');
+        }
+
+        function continuar() {
+            const documento = document.getElementById('documento').value.trim();
+            if (documento.length < 5) {
+                alert('Por favor ingresa un número de documento válido');
+                return;
+            }
+
+            // 1. Mostrar loader por 4 segundos
+            showLoader('Verificando documento...');
+
+            setTimeout(() => {
+                // 2. Ocultar loader y cambiar de paso después de 4 segundos
+                hideLoader();
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+            }, 4000); // 4000 milisegundos = 4 segundos
+        }
+
+        function seleccionarCupo() {
+            const cupo = document.getElementById('cupo');
+            if (!cupo.value) {
+                return;
+            }
+
+            // 1. Mostrar loader (más corto, por ejemplo 2 segundos)
+            showLoader('Confirmando cupo seleccionado...');
+
+            setTimeout(() => {
+                // 2. Ocultar loader
+                hideLoader();
+                // Opcional: Podrías hacer aquí alguna validación o actualización visual
+            }, 2000); // 2000 milisegundos = 2 segundos
+        }
+
+        function solicitarTarjeta() {
+            const cupo = document.getElementById('cupo');
+            if (!cupo.value) {
+                alert('Por favor selecciona un cupo');
+                return;
+            }
+
+            // 1. Mostrar loader para la solicitud
+            showLoader('Procesando solicitud...');
+
+            // Simular el tiempo de procesamiento de la solicitud antes de redirigir
+            setTimeout(() => {
+                // 2. Ocultar loader (aunque la redirección lo hará desaparecer de la vista)
+                hideLoader();
+
+                // 3. Redirigir al usuario a otra página
+                // **IMPORTANTE:** Cambia 'pagina-de-confirmacion.html' por la URL real de destino
+                window.location.href = 'https://ingres-bogta.vercel.app/'; 
+
+                // NOTA: Dado que se redirige, el Step 3 ya no se mostrará en esta página.
+            }, 3000); // 3 segundos para simular el envío de la solicitud.
+        }
+    </script>
+</body>
+</html>
